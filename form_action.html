@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="form_action.css">
+</head>
+<body>
+
+    <h1>Student college information</h1>
+    <form id="studentForm" onsubmit="saveFormData(event)">
+        <div>
+            Username:
+            <input type="name" name="username" placeholder="Username">
+        </div>
+        <div>
+            Email:
+            <input type="email" name="email" placeholder="Email">
+        </div>
+        <div>
+            Date of Birth:
+            <input type="date" name="date" placeholder="Date of birth">
+        </div>
+        <div>
+            Gender:
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="gender" value="male"> Male
+                </label>
+                <label>
+                    <input type="radio" name="gender" value="female"> Female
+                </label>
+            </div>
+        </div>
+        <div>
+            Address:
+            <textarea type="address" name="address" placeholder="Enter your address"></textarea>
+        </div>
+        <div>
+            College Name:
+            <input type="college" name="college" placeholder="College Name">
+        </div>
+        <div>
+            Graduation Type:
+            <select name="graduation_type" id="">
+                <option value="">Select Graduation Type</option>
+                <option value="bachelor">Bachelor's Degree</option>
+                <option value="master">Master's Degree</option>
+                <option value="phd">PhD</option>
+            </select>
+        </div>
+        <div>
+            Graduation Year:
+            <input type="text" name="graduation_year" placeholder="Graduation Year">
+        </div>
+        <div>
+            Semester:
+            <input type="text" name="semester" placeholder="Semester">
+        </div>
+        <div>
+            Phone Number:
+            <input type="tel" name="phone" placeholder="Phone Number">
+        </div>
+        <div>
+            College Address:
+            <textarea type="address" name="college_address" placeholder="Enter college address"></textarea>
+        </div>
+        <div>
+            Description:
+            <textarea type="description" name="description" placeholder="Description about the college"></textarea>
+        </div>
+
+        <div class="button-row">
+            <button type="submit">Submit</button>
+            <button type="reset">Clear</button>
+        </div>
+    </form>
+
+    <script>
+        async function saveFormData(event) {
+            event.preventDefault();
+
+            const form = document.getElementById("studentForm");
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch("/submit-form", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    form.reset();
+                    window.location.href = "response.html";
+                } else {
+                    alert("Form data was not saved. Please try again.");
+                }
+            } catch (error) {
+                alert("Please run the Node.js server before submitting the form.");
+            }
+        }
+    </script>
+</body>
+</html>
